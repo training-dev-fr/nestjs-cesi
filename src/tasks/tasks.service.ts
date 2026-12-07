@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-tasks.dto';
 import { Task } from './task.interface';
 import { UpdateTaskDto } from './dto/update-task.dto';
@@ -23,7 +23,11 @@ export class TasksService {
     }
 
     findOne(id: number): Task {
-        return this.tasks.find(t => t.id === id);
+        const task = this.tasks.find(t => t.id === id);
+        if(!task){
+            throw new NotFoundException("Tâche introuvable");
+        }
+        return task;
     }
 
     update(id: number, dto: UpdateTaskDto): Task {
