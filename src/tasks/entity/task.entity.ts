@@ -1,4 +1,5 @@
-import { Column, DataType, Model, Table } from "sequelize-typescript";
+import { BelongsTo, Column, DataType, ForeignKey, Model, Table } from "sequelize-typescript";
+import { User } from "../../user/entity/user.entity";
 
 @Table({ tableName: 'task' })
 export class Task extends Model {
@@ -13,4 +14,14 @@ export class Task extends Model {
         defaultValue: false
     })
     declare completed: boolean;
+
+    @ForeignKey(() => User)
+    @Column({
+        type: DataType.INTEGER,
+        allowNull: false
+    })
+    declare userId: number;
+
+    @BelongsTo(() => User)
+    declare user: User;
 }

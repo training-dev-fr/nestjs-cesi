@@ -14,7 +14,8 @@ export class TasksService {
 
     create(dto: CreateTaskDto): Promise<Task> {
         return this.taskModel.create({
-            title: dto.title
+            title: dto.title,
+            userId: dto.userId
         })
     }
 

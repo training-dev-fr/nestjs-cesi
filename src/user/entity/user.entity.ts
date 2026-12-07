@@ -1,4 +1,5 @@
-import { Column, DataType, Model, Table } from "sequelize-typescript";
+import { Column, DataType, HasMany, Model, Table } from "sequelize-typescript";
+import { Task } from "../../tasks/entity/task.entity";
 
 @Table({ tableName: 'user' })
 export class User extends Model {
@@ -13,4 +14,7 @@ export class User extends Model {
         allowNull: false
     })
     declare password: string;
+
+    @HasMany(() => Task)
+    declare tasks: Task[];
 }

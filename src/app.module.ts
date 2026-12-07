@@ -26,7 +26,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       database: 'task',
       autoLoadModels: true,
       synchronize: true,
-      logging: false
+      logging: false,
+      sync: {
+        alter:true
+      }
     })
   ],
   controllers: [AppController],
