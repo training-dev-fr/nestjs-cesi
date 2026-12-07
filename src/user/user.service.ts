@@ -1,26 +1,56 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { InjectModel } from '@nestjs/sequelize';
+import { User } from './entity/user.entity';
 
 @Injectable()
 export class UserService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
-  }
+    constructor(
+        @InjectModel(User)
+        private readonly userModel: typeof User
+    ) { }
 
-  findAll() {
-    return `This action returns all user`;
-  }
+    create(dto: CreateUserDto): Promise<User> {
+        return this.userModel.create({
+            email: dto.email,
+            password: dto.password
+        })
+    }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
-  }
+    findAll(): Promise<User[]> {
+        return this.userModel.findAll();
+    }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
-  }
+    async findOne(id: number): Promise<User> {
+        const user = await this.userModel.findOne({
+            where: {
+                id: id
+            }
+        });
+        if (!user) {
+            throw new NotFoundException("Utilisateur introuvable");
+        }
+        return user;
+    }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
-  }
+    async update(id: number, dto: UpdateUserDto): Promise<User> {
+        let user = await this.findOne(id);
+        if (dto.email) {
+            user.email = dto.email;
+        }
+        if (dto.password) {
+            user.password = dto.password;
+        }
+        await user.save();
+        return user;
+    }
+
+    remove(id: number): void {
+        this.userModel.destroy({
+            where: {
+                id: id
+            }
+        });
+    }
 }

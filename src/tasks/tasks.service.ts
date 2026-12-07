@@ -1,47 +1,56 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateTaskDto } from './dto/create-tasks.dto';
-import { Task } from './task.interface';
+import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
+import { InjectModel } from '@nestjs/sequelize';
+import { Task } from './entity/task.entity';
+import { Model } from 'sequelize-typescript';
 
 @Injectable()
 export class TasksService {
-    private tasks: any[] = [];
-    private nextId: number = 1;
+    constructor(
+        @InjectModel(Task)
+        private readonly taskModel: typeof Task
+    ) { }
 
-    create(dto: CreateTaskDto): Task {
-        const task: Task = {
-            id: this.nextId++,
-            title: dto.title,
-            completed: false
-        }
-        this.tasks.push(task);
-        return task;
+    create(dto: CreateTaskDto): Promise<Task> {
+        return this.taskModel.create({
+            title: dto.title
+        })
     }
 
-    findAll(): Task[] {
-        return this.tasks;
+    findAll(): Promise<Task[]> {
+        return this.taskModel.findAll();
     }
 
-    findOne(id: number): Task {
-        const task = this.tasks.find(t => t.id === id);
-        if(!task){
+    async findOne(id: number): Promise<Task> {
+        const task = await this.taskModel.findOne({
+            where: {
+                id: id
+            }
+        });
+        if (!task) {
             throw new NotFoundException("Tâche introuvable");
         }
         return task;
     }
 
-    update(id: number, dto: UpdateTaskDto): Task {
-        let task = this.findOne(id);
+    async update(id: number, dto: UpdateTaskDto): Promise<Task> {
+        let task = await this.findOne(id);
         if (dto.title) {
             task.title = dto.title;
         }
         if (dto.completed) {
             task.completed = dto.completed;
         }
+        await task.save();
         return task;
     }
 
     remove(id: number): void {
-        this.tasks = this.tasks.filter(t => t.id !== id);
+        this.taskModel.destroy({
+            where: {
+                id: id
+            }
+        });
     }
 }

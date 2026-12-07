@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Put, Param, Delete, ParseIntPipe, HttpCode } from '@nestjs/common';
 import { TasksService} from './tasks.service';
-import { CreateTaskDto } from './dto/create-tasks.dto';
+import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Controller('tasks')
