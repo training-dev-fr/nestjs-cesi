@@ -5,6 +5,8 @@ import { AppService } from './app.service';
 import { TasksModule } from './tasks/tasks.module';
 import { UserModule } from './user/user.module';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { AuthModule } from './auth/auth.module';
+import {ConfigModule} from '@nestjs/config';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,6 +32,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       sync: {
         alter:true
       }
+    }),
+    AuthModule,
+    ConfigModule.forRoot({
+      isGlobal: true
     })
   ],
   controllers: [AppController],

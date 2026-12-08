@@ -3,6 +3,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectModel } from '@nestjs/sequelize';
 import { User } from './entity/user.entity';
+import { Task } from '../tasks/entity/task.entity';
 
 @Injectable()
 export class UserService {
@@ -26,7 +27,8 @@ export class UserService {
         const user = await this.userModel.findOne({
             where: {
                 id: id
-            }
+            },
+            include: [Task]
         });
         if (!user) {
             throw new NotFoundException("Utilisateur introuvable");

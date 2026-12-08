@@ -4,6 +4,7 @@ import { UpdateTaskDto } from './dto/update-task.dto';
 import { InjectModel } from '@nestjs/sequelize';
 import { Task } from './entity/task.entity';
 import { Model } from 'sequelize-typescript';
+import { User } from '../user/entity/user.entity';
 
 @Injectable()
 export class TasksService {
@@ -27,7 +28,8 @@ export class TasksService {
         const task = await this.taskModel.findOne({
             where: {
                 id: id
-            }
+            },
+            include: [User]
         });
         if (!task) {
             throw new NotFoundException("Tâche introuvable");
