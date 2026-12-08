@@ -5,18 +5,22 @@ import { InjectModel } from '@nestjs/sequelize';
 import { Task } from './entity/task.entity';
 import { Model } from 'sequelize-typescript';
 import { User } from '../user/entity/user.entity';
+import { WeatherService } from '../weather/weather.service';
 
 @Injectable()
 export class TasksService {
     constructor(
         @InjectModel(Task)
-        private readonly taskModel: typeof Task
+        private readonly taskModel: typeof Task,
+        private readonly weatherService: WeatherService
     ) { }
 
-    create(dto: CreateTaskDto): Promise<Task> {
+    async create(dto: CreateTaskDto): Promise<Task> {
+        const weather = await this.weatherService.getWeather(55.24,42.18);
         return this.taskModel.create({
             title: dto.title,
-            userId: dto.userId
+            userId: dto.userId,
+            weather: JSON.stringify(weather)
         })
     }
 

@@ -22,6 +22,11 @@ export class Task extends Model {
     })
     declare userId: number;
 
+    @Column({
+        type: DataType.STRING
+    })
+    declare weather: string;
+
     @BelongsTo(() => User)
     declare user: User;
 }

@@ -11,6 +11,7 @@ import { RoleModule } from './role/role.module';
 import { AuthGuard } from './auth/guards/auth/auth.guard';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './auth/guards/roles/roles.guard';
+import { WeatherModule } from './weather/weather.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -41,7 +42,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ConfigModule.forRoot({
       isGlobal: true
     }),
-    RoleModule
+    RoleModule,
+    WeatherModule
   ],
   controllers: [AppController],
   providers: [AppService,{
