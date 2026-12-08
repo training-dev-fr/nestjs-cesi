@@ -1,6 +1,8 @@
-import { BeforeCreate, BeforeUpdate, Column, DataType, DefaultScope, HasMany, Model, Table } from "sequelize-typescript";
+import { BeforeCreate, BeforeUpdate, BelongsToMany, Column, DataType, DefaultScope, HasMany, Model, Table } from "sequelize-typescript";
 import { Task } from "../../tasks/entity/task.entity";
 import * as argon2 from "argon2";
+import { UserRole } from "../../role/entity/user-role.entity";
+import { Role } from "../../role/entity/role.entity";
 
 
 @DefaultScope(() => ({
@@ -37,4 +39,7 @@ export class User extends Model {
 
     @HasMany(() => Task)
     declare tasks: Task[];
+
+    @BelongsToMany(() => Role,() => UserRole)
+    declare roles: Role[];
 }

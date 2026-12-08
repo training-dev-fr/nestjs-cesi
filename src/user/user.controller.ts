@@ -2,12 +2,18 @@ import { Controller, Get, Post, Body , Param, Delete, Put, HttpCode } from '@nes
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '../auth/guards/auth/auth.guard';
+import { HasRoles } from '../auth/decorators/roles/roles.decorator';
 
+@UseGuards(AuthGuard)
 @Controller('users')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
+
   @Post()
+  @HasRoles('ADM')
   create(@Body() createUserDto: CreateUserDto) {
     return this.userService.create(createUserDto);
   }

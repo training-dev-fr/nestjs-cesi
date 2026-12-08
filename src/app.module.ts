@@ -7,6 +7,10 @@ import { UserModule } from './user/user.module';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { AuthModule } from './auth/auth.module';
 import {ConfigModule} from '@nestjs/config';
+import { RoleModule } from './role/role.module';
+import { AuthGuard } from './auth/guards/auth/auth.guard';
+import { APP_GUARD } from '@nestjs/core';
+import { RolesGuard } from './auth/guards/roles/roles.guard';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -36,9 +40,16 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     ConfigModule.forRoot({
       isGlobal: true
-    })
+    }),
+    RoleModule
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,{
+    provide: APP_GUARD,
+    useClass: AuthGuard
+  },{
+    provide: APP_GUARD,
+    useClass: RolesGuard
+  }],
 })
 export class AppModule {}
